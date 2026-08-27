@@ -1,0 +1,6 @@
+{
+  "name": "연구팀 실험 및 일정 관리 시스템",
+  "description": "실험 Batch 관리, 물성치 정의 및 입력, 대시보드 및 경향성 그래프 분석을 제공하는 연구소 전용 관리 프로그램",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
