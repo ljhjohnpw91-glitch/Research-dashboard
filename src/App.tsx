@@ -6,6 +6,7 @@ import { DashboardView } from './components/DashboardView';
 import { BatchManagementView } from './components/BatchManagementView';
 import { PropertyDefinitionsView } from './components/PropertyDefinitionsView';
 import { TrendGraphView } from './components/TrendGraphView';
+import { ResearcherNotesView } from './components/ResearcherNotesView';
 import { BatchPropertyInputModal } from './components/BatchPropertyInputModal';
 import { BatchCompareModal } from './components/BatchCompareModal';
 import { LoginView } from './components/LoginView';
@@ -193,6 +194,14 @@ export default function App() {
               <TrendGraphView
                 batches={batches}
                 properties={properties}
+              />
+            )}
+
+            {activeTab === 'notes' && (
+              <ResearcherNotesView
+                batches={batches}
+                currentUser={currentUser}
+                showToast={showToast}
               />
             )}
           </div>

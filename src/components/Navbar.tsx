@@ -1,5 +1,5 @@
 import React from 'react';
-import { BarChart3, Beaker, Database, TrendingUp, Settings, FlaskConical, User } from 'lucide-react';
+import { BarChart3, Beaker, Database, TrendingUp, Settings, FlaskConical, Shield, User } from 'lucide-react';
 
 interface NavbarProps {
   activeTab: string;
@@ -23,6 +23,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'batches', label: '실험 Batch 관리', icon: Beaker, badge: batchCount },
     { id: 'properties', label: '물성치 라이브러리', icon: Database, badge: propertyCount },
     { id: 'trends', label: '연구 분석 보고서', icon: TrendingUp },
+    { id: 'notes', label: '연구원 비밀 메모', icon: Shield },
   ];
 
   return (
