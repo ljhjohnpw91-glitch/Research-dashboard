@@ -6,6 +6,8 @@ interface NavbarProps {
   setActiveTab: (tab: string) => void;
   batchCount: number;
   propertyCount: number;
+  currentUser: string | null;
+  onLogout: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -13,6 +15,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   setActiveTab,
   batchCount,
   propertyCount,
+  currentUser,
+  onLogout,
 }) => {
   const tabs = [
     { id: 'dashboard', label: '대시보드', icon: BarChart3 },
@@ -64,9 +68,9 @@ export const Navbar: React.FC<NavbarProps> = ({
         </nav>
 
         <div className="px-6 pt-4 border-t border-white/10">
-          <div className="flex items-center space-x-2 text-xs text-rose-200 opacity-80">
+          <div className="flex items-center space-x-2 text-xs text-rose-200 opacity-85">
             <Settings className="w-4 h-4" />
-            <span>시스템 버전 v2.4 (Bento)</span>
+            <span>시스템 버전 v2.5 (Supabase Auth)</span>
           </div>
         </div>
       </aside>
@@ -78,12 +82,18 @@ export const Navbar: React.FC<NavbarProps> = ({
         </h1>
         <div className="flex items-center space-x-4">
           <div className="text-right">
-            <div className="text-xs font-semibold text-[#1F2937]">김민수 책임연구원</div>
+            <div className="text-xs font-semibold text-[#1F2937]">{currentUser || '김민수 책임연구원'}</div>
             <div className="text-[10px] text-[#6B7280]">소재연구1팀 / R&D 센터</div>
           </div>
           <div className="w-9 h-9 rounded-full bg-[#A51C30] text-white flex items-center justify-center font-bold shadow-sm">
-            김
+            {(currentUser ? currentUser[0] : '김').toUpperCase()}
           </div>
+          <button
+            onClick={onLogout}
+            className="ml-2 px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg text-xs font-semibold transition"
+          >
+            로그아웃
+          </button>
         </div>
       </header>
     </>

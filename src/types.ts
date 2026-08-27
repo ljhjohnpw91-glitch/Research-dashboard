@@ -19,6 +19,7 @@ export interface Batch {
   status: ExperimentStatus;
   // key-value map of propertyId -> numeric value
   properties: Record<string, number>;
+  propertyIds?: string[]; // 이 배치에 선택된 물성치 항목 ID 목록
   memo?: string;
   tags: string[];
 }

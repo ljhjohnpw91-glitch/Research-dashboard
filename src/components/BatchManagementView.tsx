@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Batch, PropertyItem, ExperimentStatus } from '../types';
-import { Plus, Search, Filter, Edit3, Trash2, Sliders, Calendar, User, Tag, FileText, CheckCircle2, Clock, AlertCircle } from 'lucide-react';
+import { Plus, Search, Filter, Edit3, Trash2, Sliders, Calendar, User, Tag, FileText, CheckCircle2, Clock, AlertCircle, ArrowLeftRight } from 'lucide-react';
 
 interface BatchManagementViewProps {
   batches: Batch[];
@@ -9,6 +9,7 @@ interface BatchManagementViewProps {
   onUpdateBatch: (batch: Batch) => void;
   onDeleteBatch: (batchId: string) => void;
   onSelectBatchForProperties: (batch: Batch) => void;
+  onOpenCompareModal: () => void;
 }
 
 export const BatchManagementView: React.FC<BatchManagementViewProps> = ({
@@ -18,6 +19,7 @@ export const BatchManagementView: React.FC<BatchManagementViewProps> = ({
   onUpdateBatch,
   onDeleteBatch,
   onSelectBatchForProperties,
+  onOpenCompareModal,
 }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
@@ -144,13 +146,22 @@ export const BatchManagementView: React.FC<BatchManagementViewProps> = ({
             연구실에서 진행하는 실험 배치(Batch)를 등록, 수정하고 각 배치별 물성치를 기록합니다.
           </p>
         </div>
-        <button
-          onClick={handleOpenCreateModal}
-          className="bg-[#5c0617] hover:bg-[#7f1d1d] text-white px-4 py-2.5 rounded-lg font-semibold text-sm shadow transition flex items-center justify-center space-x-2"
-        >
-          <Plus className="w-4 h-4" />
-          <span>신규 Batch 등록</span>
-        </button>
+        <div className="flex items-center space-x-3">
+          <button
+            onClick={onOpenCompareModal}
+            className="bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 px-4 py-2.5 rounded-lg font-semibold text-sm shadow-sm transition flex items-center justify-center space-x-2"
+          >
+            <ArrowLeftRight className="w-4 h-4 text-[#A51C30]" />
+            <span>배치 비교 분석</span>
+          </button>
+          <button
+            onClick={handleOpenCreateModal}
+            className="bg-[#5c0617] hover:bg-[#7f1d1d] text-white px-4 py-2.5 rounded-lg font-semibold text-sm shadow transition flex items-center justify-center space-x-2"
+          >
+            <Plus className="w-4 h-4" />
+            <span>신규 Batch 등록</span>
+          </button>
+        </div>
       </div>
 
       {/* Filters & Search */}

@@ -7,12 +7,51 @@ import { BatchManagementView } from './components/BatchManagementView';
 import { PropertyDefinitionsView } from './components/PropertyDefinitionsView';
 import { TrendGraphView } from './components/TrendGraphView';
 import { BatchPropertyInputModal } from './components/BatchPropertyInputModal';
+import { BatchCompareModal } from './components/BatchCompareModal';
+import { LoginView } from './components/LoginView';
+import { getSupabaseClient } from './lib/supabase';
 import { FlaskConical, CheckCircle2 } from 'lucide-react';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<string>('dashboard');
+  const [currentUser, setCurrentUser] = useState<string | null>(() => {
+    return localStorage.getItem('klab_current_user');
+  });
 
-  // Load from localStorage or default
+  // Check Supabase session on mount
+  useEffect(() => {
+    const client = getSupabaseClient();
+    if (client) {
+      client.auth.getSession().then(({ data: { session } }) => {
+        if (session?.user?.email) {
+          setCurrentUser(session.user.email);
+          localStorage.setItem('klab_current_user', session.user.email);
+        }
+      });
+
+      const { data: { subscription } } = client.auth.onAuthStateChange((_event, session) => {
+        if (session?.user?.email) {
+          setCurrentUser(session.user.email);
+          localStorage.setItem('klab_current_user', session.user.email);
+        }
+      });
+
+      return () => {
+        subscription.unsubscribe();
+      };
+    }
+  }, []);
+
+  const handleLogout = async () => {
+    const client = getSupabaseClient();
+    if (client) {
+      await client.auth.signOut();
+    }
+    localStorage.removeItem('klab_current_user');
+    setCurrentUser(null);
+  };
+
+  const [activeTab, setActiveTab] = useState<string>('dashboard');
+  const [isCompareModalOpen, setIsCompareModalOpen] = useState(false);
   const [batches, setBatches] = useState<Batch[]>(() => {
     const saved = localStorage.getItem('klab_batches');
     if (saved) {
@@ -90,6 +129,19 @@ export default function App() {
     showToast(`물성치 항목이 삭제되었습니다.`);
   };
 
+  // If not logged in, show LoginView
+  if (!currentUser) {
+    return (
+      <LoginView
+        onLoginSuccess={(email) => {
+          setCurrentUser(email);
+          localStorage.setItem('klab_current_user', email);
+          showToast(`환영합니다, ${email}님!`);
+        }}
+      />
+    );
+  }
+
   return (
     <div className="h-screen w-screen flex bg-[#F4F4F7] text-[#1F2937] font-sans overflow-hidden">
       {/* Sidebar */}
@@ -98,6 +150,8 @@ export default function App() {
         setActiveTab={setActiveTab}
         batchCount={batches.length}
         propertyCount={properties.length}
+        currentUser={currentUser}
+        onLogout={handleLogout}
       />
 
       {/* Main Area */}
@@ -122,6 +176,7 @@ export default function App() {
                 onUpdateBatch={handleUpdateBatch}
                 onDeleteBatch={handleDeleteBatch}
                 onSelectBatchForProperties={(batch) => setSelectedBatchForProperties(batch)}
+                onOpenCompareModal={() => setIsCompareModalOpen(true)}
               />
             )}
 
@@ -154,6 +209,15 @@ export default function App() {
             handleUpdateBatch(updated);
             setSelectedBatchForProperties(null);
           }}
+        />
+      )}
+
+      {/* Batch Comparison Modal */}
+      {isCompareModalOpen && (
+        <BatchCompareModal
+          batches={batches}
+          properties={properties}
+          onClose={() => setIsCompareModalOpen(false)}
         />
       )}
 
